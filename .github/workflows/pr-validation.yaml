@@ -1,0 +1,305 @@
+
+name: PR validation
+
+on:
+  pull_request:
+    branches: [main]
+
+# Least-privilege permissions
+permissions:
+  contents: read
+
+# Cancel outdated PR workflow runs
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+
+  # ============================================================
+  # 1. WORKFLOW AND KUBERNETES VALIDATION
+  # ============================================================
+
+  lint:
+    name: Lint workflows and manifests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint GitHub Actions workflows
+        run: |
+          docker run --rm \
+            -v "$PWD:/repo:ro" \
+            -w /repo \
+            rhysd/actionlint:1.7.12
+
+      - name: Render GitOps manifests
+        run: |
+          for ENVIRONMENT in dev staging prod; do
+            kubectl kustomize "gitops/overlays/$ENVIRONMENT" > "/tmp/manifests-$ENVIRONMENT.yaml"
+            test -s "/tmp/manifests-$ENVIRONMENT.yaml"
+          done
+
+      - name: Validate Kubernetes manifest schemas
+        run: |
+          for ENVIRONMENT in dev staging prod; do
+            docker run --rm -i \
+              ghcr.io/yannh/kubeconform:v0.8.0 \
+              -strict \
+              -summary \
+              -verbose \
+              -ignore-missing-schemas \
+              < "/tmp/manifests-$ENVIRONMENT.yaml"
+          done
+
+
+  # ============================================================
+  # 2. FRONTEND LINT, TEST AND BUILD
+  # ============================================================
+
+  test:
+    name: Frontend lint, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: projects/boutique-microservices/frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: projects/boutique-microservices/frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --workspaces=false --no-audit --no-fund
+
+      - name: Run ESLint
+        run: npm exec -- eslint src --ext .js,.jsx,.ts,.tsx
+
+      - name: Run unit tests
+        env:
+          CI: 'true'
+        run: npm test -- --watchAll=false --runInBand
+
+      - name: Validate production build
+        run: npm run build
+
+
+  # ============================================================
+  # 3. SECRET SCANNING
+  # ============================================================
+
+  secrets:
+    name: Gitleaks secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate PR commit range
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git cat-file -e "${BASE_SHA}^{commit}"
+          git cat-file -e "${HEAD_SHA}^{commit}"
+
+          echo "Commits included in secret scan:"
+          git log --oneline "$BASE_SHA..$HEAD_SHA"
+
+      - name: Scan PR commits for secrets
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" \
+            -w /repo \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git \
+            --redact \
+            --no-banner \
+            --exit-code=1 \
+            --log-opts="$BASE_SHA..$HEAD_SHA" \
+            /repo
+
+
+  # ============================================================
+  # 4. INFRASTRUCTURE MISCONFIGURATION SCANNING
+  # ============================================================
+
+  misconfig:
+    name: Infrastructure security scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scan infrastructure configurations
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: '.'
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+
+
+  # ============================================================
+  # 5. DOCKER IMAGE BUILD AND VULNERABILITY SCANNING
+  # ============================================================
+
+  images:
+    name: Build and scan (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        service:
+          - auth
+          - gateway
+          - orders
+          - order-service
+          - product-service
+          - user-service
+          - frontend
+
+    env:
+      SERVICE: ${{ matrix.service }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate Docker build context
+        run: |
+          CONTEXT="projects/boutique-microservices/backend/services/$SERVICE"
+
+          if [[ "$SERVICE" == "frontend" ]]; then
+            CONTEXT="projects/boutique-microservices/frontend"
+          fi
+
+          if [[ ! -d "$CONTEXT" ]]; then
+            echo "Build context does not exist: $CONTEXT"
+            exit 1
+          fi
+
+          if [[ ! -f "$CONTEXT/Dockerfile" ]]; then
+            echo "Dockerfile does not exist: $CONTEXT/Dockerfile"
+            exit 1
+          fi
+
+          echo "BUILD_CONTEXT=$CONTEXT" >> "$GITHUB_ENV"
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            --tag "boutique-$SERVICE:pr" \
+            "$BUILD_CONTEXT"
+
+      - name: Display Docker image information
+        run: |
+          docker image ls "boutique-$SERVICE:pr"
+
+      - name: Scan Docker image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: boutique-${{ matrix.service }}:pr
+          scanners: vuln
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+
+  # ============================================================
+  # 6. CENTRALIZED PR QUALITY GATE
+  # ============================================================
+
+  required:
+    name: PR checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    if: ${{ always() }}
+
+    needs:
+      - lint
+      - test
+      - secrets
+      - misconfig
+      - images
+
+    steps:
+      - name: Generate validation summary
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          SECRETS_RESULT: ${{ needs.secrets.result }}
+          MISCONFIG_RESULT: ${{ needs.misconfig.result }}
+          IMAGES_RESULT: ${{ needs.images.result }}
+        run: |
+          {
+            echo "## PR Validation Summary"
+            echo ""
+            echo "| Validation | Status |"
+            echo "|---|---|"
+            echo "| Workflow and manifest lint | $LINT_RESULT |"
+            echo "| Frontend lint, tests and build | $TEST_RESULT |"
+            echo "| Gitleaks secret scanning | $SECRETS_RESULT |"
+            echo "| Infrastructure security | $MISCONFIG_RESULT |"
+            echo "| Docker build and vulnerability scanning | $IMAGES_RESULT |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Require every validation job to pass
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Validation results: $RESULTS"
+
+          for result in $RESULTS; do
+            if [[ "$result" != "success" ]]; then
+              echo "::error::PR validation failed: $result"
+              exit 1
+            fi
+          done
+
+          echo "All PR validation checks passed successfully."

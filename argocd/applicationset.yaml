@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: boutique
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  generators:
+    - list:
+        elements:
+          - environment: dev
+            cluster:  kind-kind
+          - environment: staging
+            cluster:  kind-kind
+          - environment: prod
+            cluster:  kind-kind
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  template:
+    metadata:
+      name: 'boutique-{{.environment}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/Kiruthik25/devops-ai.git
+        targetRevision: main
+        path: 'gitops/overlays/{{.environment}}'
+      destination:
+        name: '{{.cluster}}'
+        namespace: boutique
+      syncPolicy: {}

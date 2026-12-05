@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_terraform_environments_prod_terraform_tfvars", "label": "terraform.tfvars", "file_type": "code", "source_file": "terraform/environments/prod/terraform.tfvars", "source_location": null, "type": "terraform_file"}], "edges": [], "_terraform_scope": "terraform_home_kiruthik_devops_ai_devops_ai_terraform_environments_prod_6e1790e86d7924fe"}

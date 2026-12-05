@@ -1,0 +1,491 @@
+
+name: Boutique CI Pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boutique-release-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  IMAGE_NAMESPACE: kiruthik067
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+
+  # ============================================================
+  # 1. BUILD, SCAN AND PUSH DOCKER IMAGES
+  # ============================================================
+
+  build-and-push:
+    name: Build, scan and push (${{ matrix.service }})
+
+    if: github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        service:
+          - auth
+          - gateway
+          - orders
+          - order-service
+          - product-service
+          - user-service
+          - frontend
+
+    env:
+      SERVICE: ${{ matrix.service }}
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # --------------------------------------------------------
+      # Validate Docker build context
+      # --------------------------------------------------------
+
+      - name: Validate Docker build context
+        run: |
+          if [[ "$SERVICE" == "frontend" ]]; then
+            BUILD_PATH="projects/boutique-microservices/frontend"
+          else
+            BUILD_PATH="projects/boutique-microservices/backend/services/$SERVICE"
+          fi
+
+          if [[ ! -d "$BUILD_PATH" ]]; then
+            echo "::error::Build context not found: $BUILD_PATH"
+            exit 1
+          fi
+
+          if [[ ! -f "$BUILD_PATH/Dockerfile" ]]; then
+            echo "::error::Dockerfile not found: $BUILD_PATH/Dockerfile"
+            exit 1
+          fi
+
+          echo "BUILD_PATH=$BUILD_PATH" >> "$GITHUB_ENV"
+          echo "IMAGE_URI=$IMAGE_NAMESPACE/$SERVICE:$IMAGE_TAG" >> "$GITHUB_ENV"
+
+      # --------------------------------------------------------
+      # Build Docker image
+      # --------------------------------------------------------
+
+      - name: Build Docker Image
+        run: |
+          echo "Building service: $SERVICE"
+          echo "Build context: $BUILD_PATH"
+
+          docker build \
+            --tag "$IMAGE_URI" \
+            "$BUILD_PATH"
+
+      - name: Display Docker Image Information
+        run: |
+          docker image ls "$IMAGE_URI"
+
+      # --------------------------------------------------------
+      # Scan Docker image before publishing
+      # --------------------------------------------------------
+
+      - name: Scan Docker Image with Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ env.IMAGE_URI }}
+          scanners: vuln
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+      # --------------------------------------------------------
+      # Docker Hub authentication
+      # --------------------------------------------------------
+
+      - name: Login to Docker Hub
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$IMAGE_NAMESPACE" --password-stdin
+
+      # --------------------------------------------------------
+      # Publish validated Docker image
+      # --------------------------------------------------------
+
+      - name: Push Docker Image
+        run: |
+          echo "Pushing image: $IMAGE_URI"
+
+          docker push "$IMAGE_URI"
+
+      - name: Verify Image on Docker Hub
+        run: docker manifest inspect "$IMAGE_URI" > /dev/null
+
+      # --------------------------------------------------------
+      # Generate build summary
+      # --------------------------------------------------------
+
+      - name: Generate Image Build Summary
+        run: |
+          {
+            echo "## Docker Image Published"
+            echo ""
+            echo "| Property | Value |"
+            echo "|---|---|"
+            echo "| Service | $SERVICE |"
+            echo "| Image | $IMAGE_URI |"
+            echo "| Image Tag | $IMAGE_TAG |"
+            echo "| Vulnerability Scan | Passed |"
+            echo "| Push Status | Success |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Logout from Docker Hub
+        if: ${{ always() }}
+        run: |
+          docker logout
+
+
+  # ============================================================
+  # 2. UPDATE AND VALIDATE GITOPS MANIFESTS
+  # ============================================================
+
+  update-manifests:
+    name: Update GitOps manifests
+
+    needs: build-and-push
+
+    if: ${{ github.ref == 'refs/heads/main' && needs.build-and-push.result == 'success' }}
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+
+    steps:
+
+      - name: Checkout Built Commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      # --------------------------------------------------------
+      # Prevent stale releases
+      # --------------------------------------------------------
+
+      - name: Verify main still points to the built commit
+        run: |
+          git fetch origin refs/heads/main
+
+          REMOTE_SHA="$(git rev-parse FETCH_HEAD)"
+
+          if [[ "$REMOTE_SHA" != "$GITHUB_SHA" ]]; then
+            echo "::error::main moved during the build."
+            echo "Built commit: $GITHUB_SHA"
+            echo "Current main: $REMOTE_SHA"
+            echo "Dispatch a new release from the current main commit."
+            exit 1
+          fi
+
+      # --------------------------------------------------------
+      # Update Kubernetes image references
+      # --------------------------------------------------------
+
+      - name: Update image references in the dev overlay
+        run: |
+          OVERLAY=gitops/overlays/dev/kustomization.yaml
+          for SERVICE in auth gateway orders order-service product-service user-service frontend; do
+            IMAGE="$IMAGE_NAMESPACE/$SERVICE"
+            grep -Fxq "  - name: $IMAGE" "$OVERLAY"
+            sed -i "\\|^  - name: $IMAGE$| { n; s|^    newTag: .*|    newTag: $IMAGE_TAG|; }" "$OVERLAY"
+          done
+
+      # --------------------------------------------------------
+      # Validate updated manifests
+      # --------------------------------------------------------
+
+      - name: Render GitOps Manifests
+        run: |
+          kubectl kustomize gitops/overlays/dev > /tmp/manifests.yaml
+
+          for SERVICE in auth gateway orders order-service product-service user-service frontend; do
+            grep -Fxq "image: $IMAGE_NAMESPACE/$SERVICE:$IMAGE_TAG" <(sed 's/^[[:space:]]*//' /tmp/manifests.yaml)
+          done
+
+          if [[ ! -s /tmp/manifests.yaml ]]; then
+            echo "::error::No Kubernetes manifests generated"
+            exit 1
+          fi
+
+      - name: Validate Kubernetes Manifest Schemas
+        run: |
+          docker run --rm -i \
+            ghcr.io/yannh/kubeconform:v0.8.0 \
+            -strict \
+            -summary \
+            -verbose \
+            -ignore-missing-schemas \
+            < /tmp/manifests.yaml
+
+      - name: Display Manifest Changes
+        run: |
+          git diff --check
+          git diff -- gitops/overlays/dev/kustomization.yaml
+
+      # --------------------------------------------------------
+      # Commit and push GitOps changes
+      # --------------------------------------------------------
+
+      - name: Commit and Push Updated Manifests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add gitops/overlays/dev/kustomization.yaml
+
+          if git diff --cached --quiet; then
+            echo "Image tags are already current."
+            exit 0
+          fi
+
+          # Recheck main before publishing changes
+          git fetch origin refs/heads/main
+
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
+            echo "::error::main changed before manifest commit."
+            echo "Dispatch a new release."
+            exit 1
+          fi
+
+          git commit -m "ci: update image tags to $IMAGE_TAG"
+
+          git push origin HEAD:refs/heads/main
+
+      # --------------------------------------------------------
+      # Generate GitOps summary
+      # --------------------------------------------------------
+
+      - name: Generate GitOps Release Summary
+        run: |
+          {
+            echo "## GitOps Manifest Update"
+            echo ""
+            echo "| Service | Image Tag |"
+            echo "|---|---|"
+
+            for SERVICE in auth gateway orders order-service product-service user-service frontend; do
+              echo "| $SERVICE | $IMAGE_TAG |"
+            done
+
+            echo ""
+            echo "- Kubernetes validation: Passed"
+            echo "- GitOps manifest update: Success"
+            echo "- Source commit: $GITHUB_SHA"
+            echo "- GitOps commit: $(git rev-parse HEAD)"
+            echo "- Argo CD dev deployment: Manual sync required"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+
+  # ============================================================
+  # 3. RELEASE QUALITY GATE
+  # ============================================================
+
+  release-status:
+    name: Release Status
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    if: ${{ always() }}
+
+    needs:
+      - build-and-push
+      - update-manifests
+
+    steps:
+
+      - name: Generate Release Status
+        env:
+          BUILD_RESULT: ${{ needs.build-and-push.result }}
+          MANIFEST_RESULT: ${{ needs.update-manifests.result }}
+        run: |
+          {
+            echo "## Boutique Release Summary"
+            echo ""
+            echo "| Stage | Status |"
+            echo "|---|---|"
+            echo "| Docker Build, Scan and Push | $BUILD_RESULT |"
+            echo "| GitOps Manifest Update | $MANIFEST_RESULT |"
+            echo ""
+            echo "Release Tag: $IMAGE_TAG"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify Release Status
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for RESULT in $RESULTS; do
+            if [[ "$RESULT" != "success" ]]; then
+              echo "::error::Release pipeline failed: $RESULT"
+              exit 1
+            fi
+          done
+
+          echo "Release completed successfully."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# name: Boutique CI Pipeline
+
+# on:
+#   workflow_dispatch:
+
+# permissions:
+#   contents: read
+
+# concurrency:
+#   group: boutique-release-${{ github.ref }}
+#   cancel-in-progress: false
+
+# env:
+#   AWS_REGION: ${{ secrets.AWS_REGION }}
+#   ECR_REGISTRY: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com
+#   IMAGE_TAG: ${{ github.sha }}
+
+# jobs:
+#   build-and-push:
+#     if: github.ref == 'refs/heads/main'
+#     runs-on: ubuntu-latest
+#     timeout-minutes: 30
+
+#     strategy:
+#       matrix:
+#         service:
+#           - auth
+#           - gateway
+#           - orders
+#           - order-service
+#           - product-service
+#           - user-service
+#           - frontend
+
+#     steps:
+#       - name: Checkout Code
+#         uses: actions/checkout@v4
+#         with:
+#           persist-credentials: false
+
+#       - name: Configure AWS Credentials
+#         uses: aws-actions/configure-aws-credentials@v4
+#         with:
+#           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+#           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+#           aws-region: ${{ secrets.AWS_REGION }}
+
+#       - name: Login to Amazon ECR
+#         run: |
+#           aws ecr get-login-password --region "$AWS_REGION" | \
+#             docker login --username AWS --password-stdin "$ECR_REGISTRY"
+
+#       - name: Build Docker Image
+#         env:
+#           SERVICE: ${{ matrix.service }}
+#         run: |
+#           if [[ "$SERVICE" == frontend ]]; then
+#             BUILD_PATH="projects/boutique-microservices/frontend"
+#           else
+#             BUILD_PATH="projects/boutique-microservices/backend/services/$SERVICE"
+#           fi
+
+#           echo "Building from $BUILD_PATH"
+#           docker build --tag "$ECR_REGISTRY/$SERVICE:$IMAGE_TAG" "$BUILD_PATH"
+
+#       - name: Push Docker Image
+#         env:
+#           SERVICE: ${{ matrix.service }}
+#         run: |
+#           docker push "$ECR_REGISTRY/$SERVICE:$IMAGE_TAG"
+
+#   update-manifests:
+#     runs-on: ubuntu-latest
+#     timeout-minutes: 10
+#     needs: build-and-push
+#     permissions:
+#       contents: write
+
+#     steps:
+#       - name: Checkout Code
+#         uses: actions/checkout@v4
+#         with:
+#           ref: ${{ github.sha }}
+
+#       - name: Verify main still points to the built commit
+#         run: |
+#           git fetch origin refs/heads/main
+#           if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
+#             echo 'main moved during the build. Dispatch a release from the current main commit.'
+#             exit 1
+#           fi
+
+#       - name: Update image tags in k8s manifests
+#         run: |
+#           for SERVICE in auth gateway orders order-service product-service user-service; do
+#             FILE="gitops/k8s/backend/$SERVICE.yml"
+#             sed -i "s|image: .*/$SERVICE:.*|image: $ECR_REGISTRY/$SERVICE:$IMAGE_TAG|" "$FILE"
+#             grep -Fq "image: $ECR_REGISTRY/$SERVICE:$IMAGE_TAG" "$FILE"
+#           done
+#           FILE=gitops/k8s/frontend/deployment.yml
+#           sed -i "s|image: .*/frontend:.*|image: $ECR_REGISTRY/frontend:$IMAGE_TAG|" "$FILE"
+#           grep -Fq "image: $ECR_REGISTRY/frontend:$IMAGE_TAG" "$FILE"
+
+#       - name: Commit and push updated manifests
+#         run: |
+#           git config user.name "github-actions"
+#           git config user.email "github-actions@github.com"
+#           git add gitops/k8s/
+
+#           if git diff --cached --quiet; then
+#             echo 'Image tags are already current.'
+#             exit 0
+#           fi
+
+#           git commit -m "ci: update image tags to $GITHUB_SHA"
+#           git push origin HEAD:refs/heads/main
+

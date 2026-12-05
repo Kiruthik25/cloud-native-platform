@@ -1,0 +1,908 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1796406683.0141811,
+    "seen": 1796408489.7969983,
+    "ast_hash": "d876a4328c7b220cfda9b91c43bda7a2",
+    "semantic_hash": "d876a4328c7b220cfda9b91c43bda7a2"
+  },
+  ".github/workflows/pr-validation.yaml": {
+    "mtime": 1796405861.4128642,
+    "seen": 1796408489.7970073,
+    "ast_hash": "b57c0f5959fd8da6e05a0b9e60a5fd94",
+    "semantic_hash": "b57c0f5959fd8da6e05a0b9e60a5fd94"
+  },
+  "aiops-assistant/aiops_all_lambda_code.py": {
+    "mtime": 1796393445.528512,
+    "seen": 1796408489.7970448,
+    "ast_hash": "5d7b77daf6e85726be93e752ec116d46",
+    "semantic_hash": "5d7b77daf6e85726be93e752ec116d46"
+  },
+  "aiops-assistant/app.py": {
+    "mtime": 1796393445.528512,
+    "seen": 1796408489.7970471,
+    "ast_hash": "8691c385d36914d034ec029223d9a813",
+    "semantic_hash": "8691c385d36914d034ec029223d9a813"
+  },
+  "aiops-assistant/deploy.sh": {
+    "mtime": 1796393445.528512,
+    "seen": 1796408489.7970488,
+    "ast_hash": "535a7489f11fcc302f3b4cf2244b8849",
+    "semantic_hash": "535a7489f11fcc302f3b4cf2244b8849"
+  },
+  "aiops-assistant/lambda/fetch_health/lambda_function.py": {
+    "mtime": 1796393445.529236,
+    "seen": 1796408489.7970505,
+    "ast_hash": "9cef7b3d5e26036341f17de47b73dedd",
+    "semantic_hash": "9cef7b3d5e26036341f17de47b73dedd"
+  },
+  "aiops-assistant/lambda/fetch_logs/lambda_function.py": {
+    "mtime": 1796393445.529236,
+    "seen": 1796408489.7970524,
+    "ast_hash": "17914cf7add3208623e3da0a633406ca",
+    "semantic_hash": "17914cf7add3208623e3da0a633406ca"
+  },
+  "aiops-assistant/lambda/fetch_metrics/lambda_function.py": {
+    "mtime": 1796393445.529236,
+    "seen": 1796408489.797055,
+    "ast_hash": "0f28a9c3f0c8bcbc6c5e7a75a7ebb093",
+    "semantic_hash": "0f28a9c3f0c8bcbc6c5e7a75a7ebb093"
+  },
+  "aiops-assistant/schemas/fetch_health.json": {
+    "mtime": 1796393445.5300198,
+    "seen": 1796408489.7970567,
+    "ast_hash": "e3fbd128dc273f065cae5759bcd7250d",
+    "semantic_hash": "e3fbd128dc273f065cae5759bcd7250d"
+  },
+  "aiops-assistant/schemas/fetch_logs.json": {
+    "mtime": 1796393445.5310042,
+    "seen": 1796408489.7970583,
+    "ast_hash": "4798786cbd206236ea016e2a7f55dfd1",
+    "semantic_hash": "4798786cbd206236ea016e2a7f55dfd1"
+  },
+  "aiops-assistant/schemas/fetch_metrics.json": {
+    "mtime": 1796393445.5310042,
+    "seen": 1796408489.79706,
+    "ast_hash": "c68307040f09df124665f2c41eb80fcb",
+    "semantic_hash": "c68307040f09df124665f2c41eb80fcb"
+  },
+  "aiops-assistant/scripts/generate_sample_data.py": {
+    "mtime": 1796393445.53102,
+    "seen": 1796408489.797062,
+    "ast_hash": "8de1c77e181e74451559c3a9cc17b49b",
+    "semantic_hash": "8de1c77e181e74451559c3a9cc17b49b"
+  },
+  "aiops-assistant/setup-iam.sh": {
+    "mtime": 1796393445.53102,
+    "seen": 1796408489.7970634,
+    "ast_hash": "8a3c84fa0186e28dc669bf2291baca80",
+    "semantic_hash": "8a3c84fa0186e28dc669bf2291baca80"
+  },
+  "gitops/argo-cd.yml": {
+    "mtime": 1796393445.53102,
+    "seen": 1796408489.7970653,
+    "ast_hash": "1eb269c382c86fdecea0b837a44ee095",
+    "semantic_hash": "1eb269c382c86fdecea0b837a44ee095"
+  },
+  "gitops/k8s/backend/auth.yml": {
+    "mtime": 1796393445.5317643,
+    "seen": 1796408489.7970667,
+    "ast_hash": "c23958dafe9b8482e07b7c5f392fcc80",
+    "semantic_hash": "c23958dafe9b8482e07b7c5f392fcc80"
+  },
+  "gitops/k8s/backend/gateway.yml": {
+    "mtime": 1796393445.5319357,
+    "seen": 1796408489.7970686,
+    "ast_hash": "449b330e3deb4da97747138db474fbd4",
+    "semantic_hash": "449b330e3deb4da97747138db474fbd4"
+  },
+  "gitops/k8s/backend/order-service.yml": {
+    "mtime": 1796393445.5319357,
+    "seen": 1796408489.7970703,
+    "ast_hash": "bf01256f73a32d8315d4d7ed94036893",
+    "semantic_hash": "bf01256f73a32d8315d4d7ed94036893"
+  },
+  "gitops/k8s/backend/orders.yml": {
+    "mtime": 1796393445.5319357,
+    "seen": 1796408489.7970717,
+    "ast_hash": "0e2cb907817e62e3bb5005f6a1c39705",
+    "semantic_hash": "0e2cb907817e62e3bb5005f6a1c39705"
+  },
+  "gitops/k8s/backend/product-service.yml": {
+    "mtime": 1796393445.5319357,
+    "seen": 1796408489.7970734,
+    "ast_hash": "3eca863cfbd5344c3c3258270533b98f",
+    "semantic_hash": "3eca863cfbd5344c3c3258270533b98f"
+  },
+  "gitops/k8s/backend/service-monitor.yml": {
+    "mtime": 1796393445.5319357,
+    "seen": 1796408489.7970753,
+    "ast_hash": "8e58ebcc0307e6040c509964a0664c3a",
+    "semantic_hash": "8e58ebcc0307e6040c509964a0664c3a"
+  },
+  "gitops/k8s/backend/user-service.yml": {
+    "mtime": 1796393445.53202,
+    "seen": 1796408489.797077,
+    "ast_hash": "f92f8f2b763410adea7c5043ce5196fd",
+    "semantic_hash": "f92f8f2b763410adea7c5043ce5196fd"
+  },
+  "gitops/k8s/database/boutique_full.sql": {
+    "mtime": 1796393445.53202,
+    "seen": 1796408489.7970788,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "gitops/k8s/database/configmap.yml": {
+    "mtime": 1796393445.5329666,
+    "seen": 1796408489.7970808,
+    "ast_hash": "bca195d2bc9e56bc0d6b4b8c314169b0",
+    "semantic_hash": "bca195d2bc9e56bc0d6b4b8c314169b0"
+  },
+  "gitops/k8s/database/restore-job.yml": {
+    "mtime": 1796393445.5329666,
+    "seen": 1796408489.7970827,
+    "ast_hash": "e2fe7f9173bfb72d438d7d6f6ab563ac",
+    "semantic_hash": "e2fe7f9173bfb72d438d7d6f6ab563ac"
+  },
+  "gitops/k8s/database/service.yml": {
+    "mtime": 1796393445.53302,
+    "seen": 1796408489.797084,
+    "ast_hash": "203c3443465e9115e0355f085017143f",
+    "semantic_hash": "203c3443465e9115e0355f085017143f"
+  },
+  "gitops/k8s/database/statefulset.yml": {
+    "mtime": 1796393445.53302,
+    "seen": 1796408489.797086,
+    "ast_hash": "16f333fef3ca5c95ca2d7c76a6342dd4",
+    "semantic_hash": "16f333fef3ca5c95ca2d7c76a6342dd4"
+  },
+  "gitops/k8s/frontend/deployment.yml": {
+    "mtime": 1796393445.53302,
+    "seen": 1796408489.797088,
+    "ast_hash": "0a028720fe21fcbebc10065d10ae1462",
+    "semantic_hash": "0a028720fe21fcbebc10065d10ae1462"
+  },
+  "gitops/k8s/grafana-dashboard.yml": {
+    "mtime": 1796393445.53302,
+    "seen": 1796408489.7970898,
+    "ast_hash": "7a44b9b6d2cce33b02293216de3fec3b",
+    "semantic_hash": "7a44b9b6d2cce33b02293216de3fec3b"
+  },
+  "gitops/kustomization.yml": {
+    "mtime": 1796393445.53302,
+    "seen": 1796408489.7970934,
+    "ast_hash": "1bc9c762984171164580605e8d02fb03",
+    "semantic_hash": "1bc9c762984171164580605e8d02fb03"
+  },
+  "gitops/namespace.yml": {
+    "mtime": 1796393445.53302,
+    "seen": 1796408489.797095,
+    "ast_hash": "c5ebc32d8acce785d732d24e092afb35",
+    "semantic_hash": "c5ebc32d8acce785d732d24e092afb35"
+  },
+  "projects/boutique-microservices/backend/package.json": {
+    "mtime": 1796393445.5350137,
+    "seen": 1796408489.7970972,
+    "ast_hash": "768c60cfd77b29ea2989502bc7a3ed40",
+    "semantic_hash": "768c60cfd77b29ea2989502bc7a3ed40"
+  },
+  "projects/boutique-microservices/backend/services/auth/package.json": {
+    "mtime": 1796393445.535276,
+    "seen": 1796408489.7970986,
+    "ast_hash": "3b1bd9d87019e6d806d53763b3cfd811",
+    "semantic_hash": "3b1bd9d87019e6d806d53763b3cfd811"
+  },
+  "projects/boutique-microservices/backend/services/auth/src/database/connection.ts": {
+    "mtime": 1796393445.5355625,
+    "seen": 1796408489.7971003,
+    "ast_hash": "d38a10af3849dcfa11e3628feba7a2ec",
+    "semantic_hash": "d38a10af3849dcfa11e3628feba7a2ec"
+  },
+  "projects/boutique-microservices/backend/services/auth/src/database/schema.sql": {
+    "mtime": 1796393445.5356798,
+    "seen": 1796408489.797102,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "projects/boutique-microservices/backend/services/auth/src/index.ts": {
+    "mtime": 1796393445.5356798,
+    "seen": 1796408489.7971036,
+    "ast_hash": "db89e1a6cb8c3c04c0424c46db085bde",
+    "semantic_hash": "db89e1a6cb8c3c04c0424c46db085bde"
+  },
+  "projects/boutique-microservices/backend/services/auth/src/metrics/index.ts": {
+    "mtime": 1796393445.5356798,
+    "seen": 1796408489.797105,
+    "ast_hash": "0285e4716b0e17d582d2f24e7b63b4ea",
+    "semantic_hash": "0285e4716b0e17d582d2f24e7b63b4ea"
+  },
+  "projects/boutique-microservices/backend/services/auth/src/metrics/metrics.js": {
+    "mtime": 1796393445.5359788,
+    "seen": 1796408489.7971067,
+    "ast_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82",
+    "semantic_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82"
+  },
+  "projects/boutique-microservices/backend/services/auth/src/routes/auth-demo.ts": {
+    "mtime": 1796393445.5359788,
+    "seen": 1796408489.7971084,
+    "ast_hash": "1138aaeed3247a31a9c9b2bfa8a4f5bc",
+    "semantic_hash": "1138aaeed3247a31a9c9b2bfa8a4f5bc"
+  },
+  "projects/boutique-microservices/backend/services/auth/src/routes/auth.ts": {
+    "mtime": 1796393445.5363271,
+    "seen": 1796408489.79711,
+    "ast_hash": "310e73c65a4149a502c131eb31a424d5",
+    "semantic_hash": "310e73c65a4149a502c131eb31a424d5"
+  },
+  "projects/boutique-microservices/backend/services/auth/src/types.ts": {
+    "mtime": 1796393445.5363271,
+    "seen": 1796408489.797118,
+    "ast_hash": "8bb8412b2505338c0b03b1e4dedb3b30",
+    "semantic_hash": "8bb8412b2505338c0b03b1e4dedb3b30"
+  },
+  "projects/boutique-microservices/backend/services/auth/tsconfig.json": {
+    "mtime": 1796393445.5363271,
+    "seen": 1796408489.7971194,
+    "ast_hash": "06b712a2262cc34d47404ef837e28be0",
+    "semantic_hash": "06b712a2262cc34d47404ef837e28be0"
+  },
+  "projects/boutique-microservices/backend/services/gateway/package.json": {
+    "mtime": 1796393445.536654,
+    "seen": 1796408489.7971213,
+    "ast_hash": "a700180ce3750993341d1e5138624839",
+    "semantic_hash": "a700180ce3750993341d1e5138624839"
+  },
+  "projects/boutique-microservices/backend/services/gateway/src/index.ts": {
+    "mtime": 1796393445.536654,
+    "seen": 1796408489.7971227,
+    "ast_hash": "19bf994a9c07778f97770a3db00c3061",
+    "semantic_hash": "19bf994a9c07778f97770a3db00c3061"
+  },
+  "projects/boutique-microservices/backend/services/gateway/src/metrics/index.ts": {
+    "mtime": 1796393445.5370202,
+    "seen": 1796408489.7971246,
+    "ast_hash": "0285e4716b0e17d582d2f24e7b63b4ea",
+    "semantic_hash": "0285e4716b0e17d582d2f24e7b63b4ea"
+  },
+  "projects/boutique-microservices/backend/services/gateway/src/metrics/metrics.js": {
+    "mtime": 1796393445.538122,
+    "seen": 1796408489.797126,
+    "ast_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82",
+    "semantic_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82"
+  },
+  "projects/boutique-microservices/backend/services/gateway/tsconfig.json": {
+    "mtime": 1796393445.538122,
+    "seen": 1796408489.7971277,
+    "ast_hash": "06b712a2262cc34d47404ef837e28be0",
+    "semantic_hash": "06b712a2262cc34d47404ef837e28be0"
+  },
+  "projects/boutique-microservices/backend/services/order-service/package.json": {
+    "mtime": 1796393445.5384412,
+    "seen": 1796408489.797129,
+    "ast_hash": "4e5a3ad79300c8be5fe80f4a390b9735",
+    "semantic_hash": "4e5a3ad79300c8be5fe80f4a390b9735"
+  },
+  "projects/boutique-microservices/backend/services/order-service/src/metrics.js": {
+    "mtime": 1796393445.5384412,
+    "seen": 1796408489.7971308,
+    "ast_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82",
+    "semantic_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82"
+  },
+  "projects/boutique-microservices/backend/services/order-service/src/server.js": {
+    "mtime": 1796393445.538577,
+    "seen": 1796408489.797132,
+    "ast_hash": "d7b3df4ab1c802c12cc0a1f86f7bd359",
+    "semantic_hash": "d7b3df4ab1c802c12cc0a1f86f7bd359"
+  },
+  "projects/boutique-microservices/backend/services/orders/package.json": {
+    "mtime": 1796393445.5387144,
+    "seen": 1796408489.797134,
+    "ast_hash": "e998a31fe30e186cc618b97603b22446",
+    "semantic_hash": "e998a31fe30e186cc618b97603b22446"
+  },
+  "projects/boutique-microservices/backend/services/orders/src/database/connection.ts": {
+    "mtime": 1796393445.538799,
+    "seen": 1796408489.7971354,
+    "ast_hash": "0dd38373f12a4ac06bfe44fd6abdc9c3",
+    "semantic_hash": "0dd38373f12a4ac06bfe44fd6abdc9c3"
+  },
+  "projects/boutique-microservices/backend/services/orders/src/index.ts": {
+    "mtime": 1796393445.538799,
+    "seen": 1796408489.7971368,
+    "ast_hash": "32d831fe45711aa291a74b6c1cf1f8cc",
+    "semantic_hash": "32d831fe45711aa291a74b6c1cf1f8cc"
+  },
+  "projects/boutique-microservices/backend/services/orders/src/metrics/index.ts": {
+    "mtime": 1796393445.538799,
+    "seen": 1796408489.7971387,
+    "ast_hash": "0285e4716b0e17d582d2f24e7b63b4ea",
+    "semantic_hash": "0285e4716b0e17d582d2f24e7b63b4ea"
+  },
+  "projects/boutique-microservices/backend/services/orders/src/metrics/metrics.js": {
+    "mtime": 1796393445.539012,
+    "seen": 1796408489.7971401,
+    "ast_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82",
+    "semantic_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82"
+  },
+  "projects/boutique-microservices/backend/services/orders/src/routes/orders.ts": {
+    "mtime": 1796393445.539012,
+    "seen": 1796408489.797142,
+    "ast_hash": "e3cb3b680c33322a8e6b83d354d2a233",
+    "semantic_hash": "e3cb3b680c33322a8e6b83d354d2a233"
+  },
+  "projects/boutique-microservices/backend/services/orders/src/types.ts": {
+    "mtime": 1796393445.539012,
+    "seen": 1796408489.7971435,
+    "ast_hash": "d00becd098bb321a31edb632a5ccac9e",
+    "semantic_hash": "d00becd098bb321a31edb632a5ccac9e"
+  },
+  "projects/boutique-microservices/backend/services/orders/tsconfig.json": {
+    "mtime": 1796393445.539012,
+    "seen": 1796408489.7971451,
+    "ast_hash": "92aa245449495e062a0fdc59b68482fb",
+    "semantic_hash": "92aa245449495e062a0fdc59b68482fb"
+  },
+  "projects/boutique-microservices/backend/services/product-service/package.json": {
+    "mtime": 1796393445.5393274,
+    "seen": 1796408489.7971466,
+    "ast_hash": "1f9f40dbac56088907e527ec4b917e7f",
+    "semantic_hash": "1f9f40dbac56088907e527ec4b917e7f"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/config/db.js": {
+    "mtime": 1796393445.5394304,
+    "seen": 1796408489.7971482,
+    "ast_hash": "89c664b1e143b793265e1463de07cb9c",
+    "semantic_hash": "89c664b1e143b793265e1463de07cb9c"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/database/connection.ts": {
+    "mtime": 1796393445.5394304,
+    "seen": 1796408489.79715,
+    "ast_hash": "0e38288a39671aff65a1326b3e084ff4",
+    "semantic_hash": "0e38288a39671aff65a1326b3e084ff4"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/index.ts": {
+    "mtime": 1796393445.5394304,
+    "seen": 1796408489.7971516,
+    "ast_hash": "11edf616b3fdf38aa16f8a9a2a9a457e",
+    "semantic_hash": "11edf616b3fdf38aa16f8a9a2a9a457e"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/metrics/index.ts": {
+    "mtime": 1796393445.5394304,
+    "seen": 1796408489.797153,
+    "ast_hash": "0285e4716b0e17d582d2f24e7b63b4ea",
+    "semantic_hash": "0285e4716b0e17d582d2f24e7b63b4ea"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/metrics/metrics.js": {
+    "mtime": 1796393445.5396924,
+    "seen": 1796408489.7971547,
+    "ast_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82",
+    "semantic_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/models/productModel.js": {
+    "mtime": 1796393445.5396924,
+    "seen": 1796408489.797156,
+    "ast_hash": "7b71300476bdd770d0640844568c4cf7",
+    "semantic_hash": "7b71300476bdd770d0640844568c4cf7"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/routes/products.ts": {
+    "mtime": 1796393445.5396924,
+    "seen": 1796408489.797158,
+    "ast_hash": "419b00ff62134117dbdf28e3f7a549a3",
+    "semantic_hash": "419b00ff62134117dbdf28e3f7a549a3"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/server-fixed.js": {
+    "mtime": 1796393445.5396924,
+    "seen": 1796408489.7971594,
+    "ast_hash": "690a09e06685cc3c03576004f4bb5182",
+    "semantic_hash": "690a09e06685cc3c03576004f4bb5182"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/server.js": {
+    "mtime": 1796393445.5400205,
+    "seen": 1796408489.797161,
+    "ast_hash": "36b90e345b0d88d2159aeb5cb9d0ef61",
+    "semantic_hash": "36b90e345b0d88d2159aeb5cb9d0ef61"
+  },
+  "projects/boutique-microservices/backend/services/product-service/src/types.ts": {
+    "mtime": 1796393445.5400205,
+    "seen": 1796408489.797163,
+    "ast_hash": "d6a955866a4b4684d7641fc8fac6a4f3",
+    "semantic_hash": "d6a955866a4b4684d7641fc8fac6a4f3"
+  },
+  "projects/boutique-microservices/backend/services/product-service/tsconfig.json": {
+    "mtime": 1796393445.5400205,
+    "seen": 1796408489.7971644,
+    "ast_hash": "92aa245449495e062a0fdc59b68482fb",
+    "semantic_hash": "92aa245449495e062a0fdc59b68482fb"
+  },
+  "projects/boutique-microservices/backend/services/user-service/package.json": {
+    "mtime": 1796393445.5415754,
+    "seen": 1796408489.797166,
+    "ast_hash": "5b01d101b775f2c4c8a51f54ccf6a5ac",
+    "semantic_hash": "5b01d101b775f2c4c8a51f54ccf6a5ac"
+  },
+  "projects/boutique-microservices/backend/services/user-service/src/database/connection.ts": {
+    "mtime": 1796393445.5416653,
+    "seen": 1796408489.7971675,
+    "ast_hash": "025c8b2369ab00c31cb2cc39a55c43eb",
+    "semantic_hash": "025c8b2369ab00c31cb2cc39a55c43eb"
+  },
+  "projects/boutique-microservices/backend/services/user-service/src/index.ts": {
+    "mtime": 1796393445.5416653,
+    "seen": 1796408489.797171,
+    "ast_hash": "d17d3dc1a565fc68194beb7f09a585cd",
+    "semantic_hash": "d17d3dc1a565fc68194beb7f09a585cd"
+  },
+  "projects/boutique-microservices/backend/services/user-service/src/metrics/index.ts": {
+    "mtime": 1796393445.5420206,
+    "seen": 1796408489.7971728,
+    "ast_hash": "0285e4716b0e17d582d2f24e7b63b4ea",
+    "semantic_hash": "0285e4716b0e17d582d2f24e7b63b4ea"
+  },
+  "projects/boutique-microservices/backend/services/user-service/src/metrics/metrics.js": {
+    "mtime": 1796393445.5430562,
+    "seen": 1796408489.7971742,
+    "ast_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82",
+    "semantic_hash": "ccd1c74b82b14ad3e1b4f64f5a40db82"
+  },
+  "projects/boutique-microservices/backend/services/user-service/src/routes/users.ts": {
+    "mtime": 1796393445.5430562,
+    "seen": 1796408489.797176,
+    "ast_hash": "7a6869f4c6ed54ab6def4cecb34ecc06",
+    "semantic_hash": "7a6869f4c6ed54ab6def4cecb34ecc06"
+  },
+  "projects/boutique-microservices/backend/services/user-service/src/server.js": {
+    "mtime": 1796393445.5430562,
+    "seen": 1796408489.7971776,
+    "ast_hash": "0bf46b9c70a2b6f4683c18babe86b90d",
+    "semantic_hash": "0bf46b9c70a2b6f4683c18babe86b90d"
+  },
+  "projects/boutique-microservices/backend/services/user-service/src/types.ts": {
+    "mtime": 1796393445.5430562,
+    "seen": 1796408489.797179,
+    "ast_hash": "383af582f2064f3f1fc01f2e905df190",
+    "semantic_hash": "383af582f2064f3f1fc01f2e905df190"
+  },
+  "projects/boutique-microservices/backend/services/user-service/tsconfig.json": {
+    "mtime": 1796393445.5430562,
+    "seen": 1796408489.7971804,
+    "ast_hash": "92aa245449495e062a0fdc59b68482fb",
+    "semantic_hash": "92aa245449495e062a0fdc59b68482fb"
+  },
+  "projects/boutique-microservices/backend/shared/types.ts": {
+    "mtime": 1796393445.5430562,
+    "seen": 1796408489.7971818,
+    "ast_hash": "8bb8412b2505338c0b03b1e4dedb3b30",
+    "semantic_hash": "8bb8412b2505338c0b03b1e4dedb3b30"
+  },
+  "projects/boutique-microservices/database/boutique_full.sql": {
+    "mtime": 1796393445.5435166,
+    "seen": 1796408489.7971835,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "projects/boutique-microservices/database/init/10-create-databases.sh": {
+    "mtime": 1796393445.5435166,
+    "seen": 1796408489.797185,
+    "ast_hash": "c70f7548998bcc06fd14d5b38aa764cf",
+    "semantic_hash": "c70f7548998bcc06fd14d5b38aa764cf"
+  },
+  "projects/boutique-microservices/database/init/20-init-schema.sql": {
+    "mtime": 1796393445.543911,
+    "seen": 1796408489.7971864,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "projects/boutique-microservices/database/quick-seed.sql": {
+    "mtime": 1796393445.543911,
+    "seen": 1796408489.7971878,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "projects/boutique-microservices/database/setup.sh": {
+    "mtime": 1796393445.543911,
+    "seen": 1796408489.7971897,
+    "ast_hash": "2f146c65fcc5beed9304dcb4ad5859e5",
+    "semantic_hash": "2f146c65fcc5beed9304dcb4ad5859e5"
+  },
+  "projects/boutique-microservices/docker-compose.yml": {
+    "mtime": 1796393445.543911,
+    "seen": 1796408489.7971911,
+    "ast_hash": "bb4c1869e2ef6a793c86a38cd2b1dc19",
+    "semantic_hash": "bb4c1869e2ef6a793c86a38cd2b1dc19"
+  },
+  "projects/boutique-microservices/frontend/package.json": {
+    "mtime": 1796393445.5442898,
+    "seen": 1796408489.7971928,
+    "ast_hash": "60838d2f31cc263e8c682dc3aad25fcf",
+    "semantic_hash": "60838d2f31cc263e8c682dc3aad25fcf"
+  },
+  "projects/boutique-microservices/frontend/public/manifest.json": {
+    "mtime": 1796393445.5446248,
+    "seen": 1796408489.7971942,
+    "ast_hash": "d9d975cebe2ec20b6c652e1e4c12ccf0",
+    "semantic_hash": "d9d975cebe2ec20b6c652e1e4c12ccf0"
+  },
+  "projects/boutique-microservices/frontend/src/App.css": {
+    "mtime": 1796393445.548021,
+    "seen": 1796408489.7971957,
+    "ast_hash": "2651f2265d6613947b1cc23282b21735",
+    "semantic_hash": "2651f2265d6613947b1cc23282b21735"
+  },
+  "projects/boutique-microservices/frontend/src/App.test.tsx": {
+    "mtime": 1796404252.6045918,
+    "seen": 1796408489.7971973,
+    "ast_hash": "94ea5a9652e56fd20c4260412964876f",
+    "semantic_hash": "94ea5a9652e56fd20c4260412964876f"
+  },
+  "projects/boutique-microservices/frontend/src/App.tsx": {
+    "mtime": 1796393445.5486515,
+    "seen": 1796408489.7971985,
+    "ast_hash": "84c4f75f48964f5bdf495a44a4ae6abb",
+    "semantic_hash": "84c4f75f48964f5bdf495a44a4ae6abb"
+  },
+  "projects/boutique-microservices/frontend/src/components/Layout/Layout.tsx": {
+    "mtime": 1796393445.548863,
+    "seen": 1796408489.7972002,
+    "ast_hash": "f9e44015ee61221649fa6fce6b66d523",
+    "semantic_hash": "f9e44015ee61221649fa6fce6b66d523"
+  },
+  "projects/boutique-microservices/frontend/src/components/ProtectedRoute/ProtectedRoute.tsx": {
+    "mtime": 1796393445.548863,
+    "seen": 1796408489.797202,
+    "ast_hash": "c227acb57bb829c80579ef7f43eeacc9",
+    "semantic_hash": "c227acb57bb829c80579ef7f43eeacc9"
+  },
+  "projects/boutique-microservices/frontend/src/components/common/FilterPanel.tsx": {
+    "mtime": 1796393445.548863,
+    "seen": 1796408489.7972035,
+    "ast_hash": "01f39ba3e392e10fa7c0f6226e0685a0",
+    "semantic_hash": "01f39ba3e392e10fa7c0f6226e0685a0"
+  },
+  "projects/boutique-microservices/frontend/src/components/common/LoadingSkeleton.tsx": {
+    "mtime": 1796393445.5491672,
+    "seen": 1796408489.7972052,
+    "ast_hash": "b441b58cdac59a63dcb054d59f2ebb44",
+    "semantic_hash": "b441b58cdac59a63dcb054d59f2ebb44"
+  },
+  "projects/boutique-microservices/frontend/src/components/common/ProductCard.tsx": {
+    "mtime": 1796393445.5491672,
+    "seen": 1796408489.7972069,
+    "ast_hash": "52cb6a6ecd39eb3745ba0b403694c6df",
+    "semantic_hash": "52cb6a6ecd39eb3745ba0b403694c6df"
+  },
+  "projects/boutique-microservices/frontend/src/components/common/SearchBar.tsx": {
+    "mtime": 1796393445.5491672,
+    "seen": 1796408489.7972083,
+    "ast_hash": "8c983aea9e19beda33a379a8d6ffa05f",
+    "semantic_hash": "8c983aea9e19beda33a379a8d6ffa05f"
+  },
+  "projects/boutique-microservices/frontend/src/contexts/AuthContext.tsx": {
+    "mtime": 1796393445.5491672,
+    "seen": 1796408489.7972102,
+    "ast_hash": "938cc79db352392cf053bd12eefddb77",
+    "semantic_hash": "938cc79db352392cf053bd12eefddb77"
+  },
+  "projects/boutique-microservices/frontend/src/contexts/CartContext.tsx": {
+    "mtime": 1796393445.5495627,
+    "seen": 1796408489.7972116,
+    "ast_hash": "cff7dee19f244cfcf3b93f119b48b9ef",
+    "semantic_hash": "cff7dee19f244cfcf3b93f119b48b9ef"
+  },
+  "projects/boutique-microservices/frontend/src/index.css": {
+    "mtime": 1796393445.5495627,
+    "seen": 1796408489.7972128,
+    "ast_hash": "6c2104b8d219ed99234ae2d6329f4357",
+    "semantic_hash": "6c2104b8d219ed99234ae2d6329f4357"
+  },
+  "projects/boutique-microservices/frontend/src/index.tsx": {
+    "mtime": 1796393445.5495627,
+    "seen": 1796408489.7972147,
+    "ast_hash": "cbd01eedd718cf6aab8c0d90be193c68",
+    "semantic_hash": "cbd01eedd718cf6aab8c0d90be193c68"
+  },
+  "projects/boutique-microservices/frontend/src/pages/Cart/Cart.tsx": {
+    "mtime": 1796393445.549829,
+    "seen": 1796408489.7972162,
+    "ast_hash": "73994319d91b20d8dd57241cb78be563",
+    "semantic_hash": "73994319d91b20d8dd57241cb78be563"
+  },
+  "projects/boutique-microservices/frontend/src/pages/Home/Home.tsx": {
+    "mtime": 1796393445.549829,
+    "seen": 1796408489.7972178,
+    "ast_hash": "9d3f5a8d6809b17650d6efea28816cca",
+    "semantic_hash": "9d3f5a8d6809b17650d6efea28816cca"
+  },
+  "projects/boutique-microservices/frontend/src/pages/Login/Login.tsx": {
+    "mtime": 1796393445.549829,
+    "seen": 1796408489.7972193,
+    "ast_hash": "cf11fd0bc3a50203b20afe5905d8ebc1",
+    "semantic_hash": "cf11fd0bc3a50203b20afe5905d8ebc1"
+  },
+  "projects/boutique-microservices/frontend/src/pages/Orders/Orders.tsx": {
+    "mtime": 1796393445.5500212,
+    "seen": 1796408489.797221,
+    "ast_hash": "cc6c52e5ca605751513a57f527f68ea6",
+    "semantic_hash": "cc6c52e5ca605751513a57f527f68ea6"
+  },
+  "projects/boutique-microservices/frontend/src/pages/ProductDetail/ProductDetail.tsx": {
+    "mtime": 1796393445.5500212,
+    "seen": 1796408489.7972224,
+    "ast_hash": "b3032ff6df3cee87fad40b9798cab4ee",
+    "semantic_hash": "b3032ff6df3cee87fad40b9798cab4ee"
+  },
+  "projects/boutique-microservices/frontend/src/pages/Products/Products.tsx": {
+    "mtime": 1796393445.5500212,
+    "seen": 1796408489.797224,
+    "ast_hash": "62aa494be98cde9018f1796ac1702151",
+    "semantic_hash": "62aa494be98cde9018f1796ac1702151"
+  },
+  "projects/boutique-microservices/frontend/src/pages/Profile/Profile.tsx": {
+    "mtime": 1796393445.5500212,
+    "seen": 1796408489.7972255,
+    "ast_hash": "981000ab7889f4786d7f81ca2e722813",
+    "semantic_hash": "981000ab7889f4786d7f81ca2e722813"
+  },
+  "projects/boutique-microservices/frontend/src/pages/Register/Register.tsx": {
+    "mtime": 1796393445.5500212,
+    "seen": 1796408489.797227,
+    "ast_hash": "d65702365340eb6259e7de3d8abd926d",
+    "semantic_hash": "d65702365340eb6259e7de3d8abd926d"
+  },
+  "projects/boutique-microservices/frontend/src/react-app-env.d.ts": {
+    "mtime": 1796393445.5500212,
+    "seen": 1796408489.7972283,
+    "ast_hash": "3b12a2a445e35988cd2eb9f73d12c500",
+    "semantic_hash": "3b12a2a445e35988cd2eb9f73d12c500"
+  },
+  "projects/boutique-microservices/frontend/src/reportWebVitals.ts": {
+    "mtime": 1796393445.5500212,
+    "seen": 1796408489.7972298,
+    "ast_hash": "f62c07c24a14ca699e74938f358baf22",
+    "semantic_hash": "f62c07c24a14ca699e74938f358baf22"
+  },
+  "projects/boutique-microservices/frontend/src/services/api.ts": {
+    "mtime": 1796393445.5500212,
+    "seen": 1796408489.7972317,
+    "ast_hash": "27d719d277030a2dcf040d49d991635a",
+    "semantic_hash": "27d719d277030a2dcf040d49d991635a"
+  },
+  "projects/boutique-microservices/frontend/src/services/authService.ts": {
+    "mtime": 1796393445.5511792,
+    "seen": 1796408489.7972329,
+    "ast_hash": "c5ec3bfc76babed5d41afc0812e1ee21",
+    "semantic_hash": "c5ec3bfc76babed5d41afc0812e1ee21"
+  },
+  "projects/boutique-microservices/frontend/src/services/orderService.ts": {
+    "mtime": 1796393445.5511792,
+    "seen": 1796408489.7972345,
+    "ast_hash": "2cc6d7dea377e7d629629a7725d796d7",
+    "semantic_hash": "2cc6d7dea377e7d629629a7725d796d7"
+  },
+  "projects/boutique-microservices/frontend/src/services/productService.ts": {
+    "mtime": 1796393445.5511792,
+    "seen": 1796408489.7972357,
+    "ast_hash": "d4435da774332ddff263aeacc6dbce81",
+    "semantic_hash": "d4435da774332ddff263aeacc6dbce81"
+  },
+  "projects/boutique-microservices/frontend/src/setupProxy.js": {
+    "mtime": 1796393445.5511792,
+    "seen": 1796408489.7972374,
+    "ast_hash": "d9f2573993375f3d400580219c73ffd0",
+    "semantic_hash": "d9f2573993375f3d400580219c73ffd0"
+  },
+  "projects/boutique-microservices/frontend/src/setupTests.ts": {
+    "mtime": 1796403982.0430467,
+    "seen": 1796408489.7972395,
+    "ast_hash": "87effa49233a0ea77e0aaf5880e8d9ba",
+    "semantic_hash": "87effa49233a0ea77e0aaf5880e8d9ba"
+  },
+  "projects/boutique-microservices/frontend/src/types/index.ts": {
+    "mtime": 1796393445.5511792,
+    "seen": 1796408489.7972407,
+    "ast_hash": "435e500c49293a806af0b7d434c9e654",
+    "semantic_hash": "435e500c49293a806af0b7d434c9e654"
+  },
+  "projects/boutique-microservices/frontend/tsconfig.json": {
+    "mtime": 1796393445.5511792,
+    "seen": 1796408489.7972424,
+    "ast_hash": "75a54e1abd560b1af0f3f2205a7c90df",
+    "semantic_hash": "75a54e1abd560b1af0f3f2205a7c90df"
+  },
+  "projects/boutique-microservices/grafana/provisioning/datasources/prometheus.yml": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.7972438,
+    "ast_hash": "7bf4b7e0318a4822535d1faed56dff8a",
+    "semantic_hash": "7bf4b7e0318a4822535d1faed56dff8a"
+  },
+  "projects/boutique-microservices/health-check.sh": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.7972455,
+    "ast_hash": "cb77cb39aad63c25c9f403329b15b3cd",
+    "semantic_hash": "cb77cb39aad63c25c9f403329b15b3cd"
+  },
+  "projects/boutique-microservices/image-service.js": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.797247,
+    "ast_hash": "e4079c48aba2ad13856f5d26595baede",
+    "semantic_hash": "e4079c48aba2ad13856f5d26595baede"
+  },
+  "projects/boutique-microservices/mock-product-service.js": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.7972486,
+    "ast_hash": "e7c3ed68e8312d2934f6ff5a75db969b",
+    "semantic_hash": "e7c3ed68e8312d2934f6ff5a75db969b"
+  },
+  "projects/boutique-microservices/package.json": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.7972503,
+    "ast_hash": "c20cb176326321cf6fb22ad4f52281f0",
+    "semantic_hash": "c20cb176326321cf6fb22ad4f52281f0"
+  },
+  "projects/boutique-microservices/prometheus/prometheus.yml": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.7972987,
+    "ast_hash": "b6eeffb7c992cc899236471b10b4943a",
+    "semantic_hash": "b6eeffb7c992cc899236471b10b4943a"
+  },
+  "projects/boutique-microservices/shared/demo-auth.ts": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.7973008,
+    "ast_hash": "aed429c37aa41208ff860615abad0861",
+    "semantic_hash": "aed429c37aa41208ff860615abad0861"
+  },
+  "projects/boutique-microservices/simple-product-service.js": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.7973025,
+    "ast_hash": "ae55a00afaeb4437477d2ac0b504d2c9",
+    "semantic_hash": "ae55a00afaeb4437477d2ac0b504d2c9"
+  },
+  "projects/boutique-microservices/update-service.js": {
+    "mtime": 1796393445.551579,
+    "seen": 1796408489.7973046,
+    "ast_hash": "7f23da396a3686a3145934994767bc52",
+    "semantic_hash": "7f23da396a3686a3145934994767bc52"
+  },
+  ".github/workflows/README.md": {
+    "mtime": 1796407096.8575485,
+    "seen": 1796408489.797306,
+    "ast_hash": "b9db908d7d3d31fadf427f7a3870742c",
+    "semantic_hash": "b9db908d7d3d31fadf427f7a3870742c"
+  },
+  "CLAUDE.md": {
+    "mtime": 1796393445.5250194,
+    "seen": 1796408489.7973077,
+    "ast_hash": "b9a3911a3a1096ef9d9e55362aead21f",
+    "semantic_hash": "b9a3911a3a1096ef9d9e55362aead21f"
+  },
+  "README.md": {
+    "mtime": 1796393445.5274742,
+    "seen": 1796408489.7973094,
+    "ast_hash": "6ee2f820c20ed8f4a29fe3457831c63a",
+    "semantic_hash": "6ee2f820c20ed8f4a29fe3457831c63a"
+  },
+  "aiops-assistant/README.md": {
+    "mtime": 1796393445.528512,
+    "seen": 1796408489.797311,
+    "ast_hash": "38878918412407b9e5c1326ddaf5b665",
+    "semantic_hash": "38878918412407b9e5c1326ddaf5b665"
+  },
+  "aiops-assistant/requirements.txt": {
+    "mtime": 1796393445.5300198,
+    "seen": 1796408489.7973125,
+    "ast_hash": "4a7bc23ce30790a7e572c0d403e35f55",
+    "semantic_hash": "4a7bc23ce30790a7e572c0d403e35f55"
+  },
+  "projects/Issues.md": {
+    "mtime": 1796393445.53302,
+    "seen": 1796408489.7973142,
+    "ast_hash": "641271cbae28478326012bb57b2a94c7",
+    "semantic_hash": "641271cbae28478326012bb57b2a94c7"
+  },
+  "projects/README.md": {
+    "mtime": 1796393445.5342886,
+    "seen": 1796408489.7973158,
+    "ast_hash": "aeabf225c668e295ce5eac20c4ac1cd5",
+    "semantic_hash": "aeabf225c668e295ce5eac20c4ac1cd5"
+  },
+  "projects/boutique-microservices/database/README.md": {
+    "mtime": 1796393445.5435166,
+    "seen": 1796408489.7973173,
+    "ast_hash": "2d2f915e3fb22e7be22979aadf19ac3e",
+    "semantic_hash": "2d2f915e3fb22e7be22979aadf19ac3e"
+  },
+  "projects/boutique-microservices/frontend/README.md": {
+    "mtime": 1796393445.5442898,
+    "seen": 1796408489.7973192,
+    "ast_hash": "86383a836e7b0e5da6a44f05e17db606",
+    "semantic_hash": "86383a836e7b0e5da6a44f05e17db606"
+  },
+  "projects/boutique-microservices/frontend/public/debug-images.html": {
+    "mtime": 1796393445.5442898,
+    "seen": 1796408489.7973208,
+    "ast_hash": "2dc8abd48f2feca1cc90b59c15dab8e2",
+    "semantic_hash": "2dc8abd48f2feca1cc90b59c15dab8e2"
+  },
+  "projects/boutique-microservices/frontend/public/index.html": {
+    "mtime": 1796393445.5446248,
+    "seen": 1796408489.7973225,
+    "ast_hash": "ef8a02db437c74f2ecb0d88becc4b9d4",
+    "semantic_hash": "ef8a02db437c74f2ecb0d88becc4b9d4"
+  },
+  "projects/boutique-microservices/frontend/public/product-images/README.md": {
+    "mtime": 1796393445.5446248,
+    "seen": 1796408489.797324,
+    "ast_hash": "11be863179d58d09b53a3cc22a0e5b76",
+    "semantic_hash": "11be863179d58d09b53a3cc22a0e5b76"
+  },
+  "projects/boutique-microservices/frontend/public/product-images/VERIFICATION.md": {
+    "mtime": 1796393445.545089,
+    "seen": 1796408489.7973258,
+    "ast_hash": "742f324397965d72da1128295fb89407",
+    "semantic_hash": "742f324397965d72da1128295fb89407"
+  },
+  "projects/boutique-microservices/frontend/public/robots.txt": {
+    "mtime": 1796393445.548021,
+    "seen": 1796408489.7973275,
+    "ast_hash": "fa1ded1ed7c11438a9b0385b1e112850",
+    "semantic_hash": "fa1ded1ed7c11438a9b0385b1e112850"
+  },
+  "projects/boutique-microservices/frontend/public/logo192.png": {
+    "mtime": 1796393445.5446248,
+    "seen": 1796408489.7973292,
+    "ast_hash": "33dbdd0177549353eeeb785d02c294af",
+    "semantic_hash": "33dbdd0177549353eeeb785d02c294af"
+  },
+  "projects/boutique-microservices/frontend/public/logo512.png": {
+    "mtime": 1796393445.5446248,
+    "seen": 1796408489.7973309,
+    "ast_hash": "917515db74ea8d1aee6a246cfbcc0b45",
+    "semantic_hash": "917515db74ea8d1aee6a246cfbcc0b45"
+  },
+  "projects/boutique-microservices/frontend/public/product-images/cashmere-coat.jpg": {
+    "mtime": 1796393445.545089,
+    "seen": 1796408489.7973325,
+    "ast_hash": "b20f7a96cd93dc8b5aab7a5e551fda8f",
+    "semantic_hash": "b20f7a96cd93dc8b5aab7a5e551fda8f"
+  },
+  "projects/boutique-microservices/frontend/public/product-images/designer-heels.jpg": {
+    "mtime": 1796393445.546021,
+    "seen": 1796408489.7973342,
+    "ast_hash": "934ff2c01b2ac7726908bbfc326bfc23",
+    "semantic_hash": "934ff2c01b2ac7726908bbfc326bfc23"
+  },
+  "projects/boutique-microservices/frontend/public/product-images/diamond-necklace.jpg": {
+    "mtime": 1796393445.546021,
+    "seen": 1796408489.797336,
+    "ast_hash": "8d6fb35c45f63db85dd84fcc1b43ac95",
+    "semantic_hash": "8d6fb35c45f63db85dd84fcc1b43ac95"
+  },
+  "projects/boutique-microservices/frontend/public/product-images/leather-handbag.jpg": {
+    "mtime": 1796393445.547021,
+    "seen": 1796408489.7973373,
+    "ast_hash": "15542a304694240a621d0ed0508f2017",
+    "semantic_hash": "15542a304694240a621d0ed0508f2017"
+  },
+  "projects/boutique-microservices/frontend/public/product-images/placeholder.jpg": {
+    "mtime": 1796393445.547021,
+    "seen": 1796408489.7973392,
+    "ast_hash": "e85f3545380db294f1399d5d228950fe",
+    "semantic_hash": "e85f3545380db294f1399d5d228950fe"
+  },
+  "projects/boutique-microservices/frontend/public/product-images/silk-evening-gown.jpg": {
+    "mtime": 1796393445.548021,
+    "seen": 1796408489.79739,
+    "ast_hash": "d92ad45b1a62253491655f0b9dbbcdc7",
+    "semantic_hash": "d92ad45b1a62253491655f0b9dbbcdc7"
+  },
+  "projects/boutique-microservices/frontend/src/logo.svg": {
+    "mtime": 1796393445.5495627,
+    "seen": 1796408489.797397,
+    "ast_hash": "06e733283fa43d1dd57738cfc409adbd",
+    "semantic_hash": "06e733283fa43d1dd57738cfc409adbd"
+  },
+  "terraform/README.md": {
+    "mtime": 1796460159.9126062,
+    "seen": 1796460636.981226,
+    "ast_hash": "9b573ab82c32e87ec28f4c2d9ecea8c9",
+    "semantic_hash": ""
+  }
+}
